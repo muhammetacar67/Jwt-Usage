@@ -21,6 +21,6 @@ public class TestController {
         return "ADMIN erişti";
     }
     // bu istekleri postmanden atarken basic auth kullandığımız için
-    // postmanden autheriztoin kısmında nbasic auth seçip kullanıcı adı: user, password :1234 veya kullancı adı : admin olacak şekilde deneyip at
+    // postmanden autheriztoin kısmında basic auth seçip kullanıcı adı: user, password :1234 veya kullancı adı : admin olacak şekilde deneyip at
 
 }

@@ -12,13 +12,13 @@ import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
-@EnableWebSecurity
+@EnableWebSecurity // Optional in Boot, but provides clarity
 public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         return http
-                .csrf(csrf -> csrf.disable())
+                .csrf(csrf -> csrf.disable()) //Cross-Site Request Forgery (CSRF) protection
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/public").permitAll() // public url için herkese açık
                         .requestMatchers("/user").hasRole("USER") // user url için ise User ROLE sahip olanlar için açık
