@@ -1,5 +1,6 @@
 package com.example.acar.config;
 
+import com.example.acar.filter.JwtFilter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.Customizer;
@@ -14,6 +15,11 @@ import org.springframework.security.web.SecurityFilterChain;
 @Configuration
 @EnableWebSecurity // Optional in Boot, but provides clarity
 public class SecurityConfig {
+    private final JwtFilter jwtFilter;
+
+    public SecurityConfig(JwtFilter jwtFilter) {
+        this.jwtFilter = jwtFilter;
+    }
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
@@ -23,6 +29,7 @@ public class SecurityConfig {
                         .requestMatchers("/public").permitAll() // public url için herkese açık
                         .requestMatchers("/user").hasRole("USER") // user url için ise User ROLE sahip olanlar için açık
                         .requestMatchers("/admin").hasRole("ADMIN") // admin url için ise admin url e ait olanlar açık
+                        .requestMatchers("/auth/**").permitAll()   // ** jwt için yapılan endpoint -> burası için login aşamasında olduğu için her isteği kabul etmek zorunda
                         .anyRequest().authenticated()  // geri kalan tüm endpointler için ise login olanlar girebilecek
                 )
                 .httpBasic(Customizer.withDefaults())
